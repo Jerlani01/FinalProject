@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>XUEN – Flashcards</title>
+  
+  <style>
+    :root {
+      --bg: #1a1a1a;
+      --card: #222226;
+      --card-hover: #2a2a2f;
+      --accent: #00d4ff;
+      --text: #e0e0e0;
+      --gray: #888;
+      --border: #333;
+      --flashcard-bg: #1e1e24;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 240px;
+      background: #111;
+      padding: 24px 16px;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 48px;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      color: var(--gray);
+      text-decoration: none;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: #2a2a2a;
+      color: white;
+    }
+
+    .nav-item i {
+      width: 24px;
+      text-align: center;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding-top: 32px;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+      color: white;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: var(--gray);
+      font-size: 17px;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    .flashcard-container {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 680px;
+      height: 420px;
+      margin-bottom: 40px;
+    }
+
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .flashcard.flipped { transform: rotateY(180deg); } */
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: var(--flashcard-bg);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #1e1e24, #252530);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #252530, #1e1e24);
+    }
+
+    .card-label {
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card-content {
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.4;
+      max-width: 90%;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .nav-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #2a2a2a;
+      border: 1px solid var(--border);
+      color: var(--gray);
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent);
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .progress {
+      font-size: 18px;
+      color: var(--gray);
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .progress strong {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .main {
+        padding: 32px 20px;
+      }
+      .flashcard-container {
+        height: 360px;
+      }
+      .card-content {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">XUEN</div>
+
+    <nav class="nav">
+      <a href="Dashboard2.php" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="Curriculum 2.html" class="nav-item"><i class="fas fa-book"></i> Curriculum</a>
+      <a href="Flashcards 2.html" class="nav-item active"><i class="fas fa-clone"></i> Flashcards</a>
+      <a href="Math Defense.html" class="nav-item"><i class="fas fa-shield-alt"></i> Math Defense</a>
+      <a href="Profile 2.html" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="Support.html" class="nav-item"><i class="fas fa-question-circle"></i> Support</a>
+      <a href="Index.php" class="nav-item"><i class="fas fa-sign-out-alt"></i> Log out</a>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <h1>Flashcards</h1>
+    <div class="subtitle">Master key concepts through repetition.</div>
+
+    <div class="flashcard-container">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face card-front">
+          <div class="card-label">Question</div>
+          <div class="card-content">
+            Slope-Intercept Form
+          </div>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="card-label">Answer</div>
+          <div class="card-content">
+            y = mx + b<br><br>
+            • m = slope (rate of change)<br>
+            • b = y-intercept (where line crosses y-axis)
+          </div>
+        </div>
+    
+      </div>
+    </div>
+
+    <div class="navigation">
+      <div class="nav-btn"><i class="fas fa-chevron-left"></i></div>
+      <div class="progress"><strong>1</strong>/10</div>
+      <div class="nav-btn"><i class="fas fa-chevron-right"></i></div>
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+  const flashcard = document.getElementById('flashcard');
+  flashcard.addEventListener('click', () => {
+    flashcard.classList.toggle('flipped');
+  });
+</script>
+
+</body>
+</html>
