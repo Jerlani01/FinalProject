@@ -1,3 +1,20 @@
+<?php
+session_start();
+
+// Pick up any error message passed from register.php via session flash
+// This tells us which form tab to highlight and what error to display
+$auth_error = $_SESSION['auth_error'] ?? '';
+$auth_form  = $_SESSION['auth_form']  ?? 'signIn';
+$auth_old   = $_SESSION['auth_old']   ?? [];
+unset($_SESSION['auth_error'], $_SESSION['auth_form']);
+unset($_SESSION['auth_old']);
+
+// Helper to re-populate form fields after a failed submission
+function old($key, $default = '') {
+    global $auth_old;
+    return htmlspecialchars($auth_old[$key] ?? $default, ENT_QUOTES);
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -115,6 +132,26 @@
       color: var(--accent);
     }
 
+    .error-msg {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: shake 0.4s ease;
+    }
+    .error-msg i { flex-shrink: 0; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
     .btn {
       width: 100%;
       padding: 16px;
@@ -220,26 +257,33 @@
 </head>
 <body>
 
-  <div class="auth-container container" id="signup">
+  <div class="auth-container container<?= $auth_form === 'signUp' ? ' active' : '' ?>" id="signup">
     <div class="logo">XUEN</div>
     <h1 class="form-title">Create Account</h1>
+
+    <?php if ($auth_error && $auth_form === 'signUp'): ?>
+      <div class="error-msg">
+        <i class="fas fa-exclamation-circle"></i>
+        <span><?= htmlspecialchars($auth_error) ?></span>
+      </div>
+    <?php endif; ?>
 
     <form method="post" action="register.php">
       <div class="input-group">
         <i class="fas fa-user"></i>
-        <input type="text" name="fName" id="fName" placeholder=" " required>
+        <input type="text" name="fName" id="fName" placeholder=" " value="<?= old('fName') ?>" required>
         <label for="fName">First Name</label>
       </div>
 
       <div class="input-group">
         <i class="fas fa-user"></i>
-        <input type="text" name="lName" id="lName" placeholder=" " required>
+        <input type="text" name="lName" id="lName" placeholder=" " value="<?= old('lName') ?>" required>
         <label for="lName">Last Name</label>
       </div>
 
       <div class="input-group">
         <i class="fas fa-envelope"></i>
-        <input type="email" name="email" id="email-signup" placeholder=" " required>
+        <input type="email" name="email" id="email-signup" placeholder=" " value="<?= old('email') ?>" required>
         <label for="email-signup">Email</label>
       </div>
 
@@ -265,14 +309,21 @@
     </div>
   </div>
 
-  <div class="auth-container container active" id="signIn">
+  <div class="auth-container container<?= $auth_form !== 'signUp' ? ' active' : '' ?>" id="signIn">
     <div class="logo">XUEN</div>
     <h1 class="form-title">Welcome Back</h1>
+
+    <?php if ($auth_error && $auth_form !== 'signUp'): ?>
+      <div class="error-msg">
+        <i class="fas fa-exclamation-circle"></i>
+        <span><?= htmlspecialchars($auth_error) ?></span>
+      </div>
+    <?php endif; ?>
 
     <form method="post" action="register.php">
       <div class="input-group">
         <i class="fas fa-envelope"></i>
-        <input type="email" name="email" id="email-login" placeholder=" " required>
+        <input type="email" name="email" id="email-login" placeholder=" " value="<?= old('email') ?>" required>
         <label for="email-login">Email</label>
       </div>
 
