@@ -3,10 +3,10 @@
 // rather than silently returning false — makes debugging much easier
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
  
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "login";
+$host = "phpmyadmin.ecs.westminster.ac.uk";
+$user = "w1968477";
+$pass = "19NDtxLjqBy2";
+$db   = "w1968477_0";
  
 try {
     $conn = new mysqli($host, $user, $pass, $db);
